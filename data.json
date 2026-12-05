@@ -375,7 +375,7 @@
     "pickPerPerson": 101830,
     "pickTotal": 305490,
     "cheapestPerPerson": 100470,
-    "diff": null,
+    "diff": 0,
     "alert": false
   },
   "lastRunNotes": [
