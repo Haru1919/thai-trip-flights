@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>タイ旅行 2027 飛行機まとめ</title>
+<style>
+  :root{--bg:#f6f8fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#2563eb;--warn:#b45309;--up:#dc2626;--down:#059669;--miyako:#0891b2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;padding:36px 20px 28px}
+  header .in,main{max-width:760px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  .hero{margin-top:18px;background:rgba(255,255,255,.14);border-radius:14px;padding:16px}
+  .hero .big{font-size:34px;font-weight:800;letter-spacing:.5px}
+  .hero .small{font-size:13px;opacity:.9}
+  .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#fff;color:var(--acc);font-weight:700;margin-left:6px}
+  main{padding:20px 16px 48px}
+  section{margin-bottom:28px}
+  h2{font-size:18px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--acc)}
+  .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .route{display:flex;flex-direction:column}
+  .stop{display:flex;gap:12px;align-items:stretch}
+  .rail{width:22px;display:flex;flex-direction:column;align-items:center}
+  .dot{width:14px;height:14px;border-radius:50%;margin-top:6px;flex:none}
+  .bar{flex:1;width:3px;background:var(--line)}
+  .stop.flight .dot{background:var(--acc2)}
+  .stop.stay .dot{background:var(--acc);border:3px solid #ccfbf1}
+  .stop.miyako .dot{background:var(--miyako)}
+  .stop .body{padding-bottom:14px;flex:1}
+  .stop .d{font-size:12px;color:var(--sub)}
+  .stop .l{font-weight:700}
+  .stop .f{font-size:13px;color:var(--acc2)}
+  .seg h3{margin:0 0 2px;font-size:16px}
+  .seg .meta{font-size:12px;color:var(--sub);margin-bottom:10px}
+  .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+  .fl.pick{border:2px solid var(--acc);background:#f0fdfa}
+  .fl .t{font-weight:700}
+  .fl .a{font-size:12px;color:var(--sub)}
+  .fl .p{font-weight:800;text-align:right;font-size:17px}
+  .fl .p small{display:block;font-size:11px;color:var(--sub);font-weight:400}
+  .fl .n{grid-column:1/3;font-size:12px;color:var(--warn)}
+  .tag{font-size:11px;background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+  .chg{font-size:11px;margin-left:4px}.chg.up{color:var(--up)}.chg.down{color:var(--down)}
+  details summary{cursor:pointer;font-size:13px;color:var(--acc2);margin:8px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tr.sum td{font-weight:800;border-bottom:none;font-size:16px}
+  tr.win td{background:#ecfeff}
+  .chart svg{width:100%;height:auto;display:block}
+  .muted{font-size:12px;color:var(--sub)}
+  ul{padding-left:20px;margin:0}
+  li{margin-bottom:4px;font-size:14px}
+  .alert{background:#fef3c7;color:#92400e;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+  .mdiff{background:linear-gradient(135deg,#ecfeff,#f0fdfa);border:2px solid var(--miyako);border-radius:14px;padding:14px;text-align:center;margin-bottom:14px}
+  .mdiff .big{font-size:28px;font-weight:800;color:var(--miyako)}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:12px}
+  .plan.win{border:2px solid var(--miyako)}
+  .plan h3{margin:0 0 6px;font-size:15px}
+  .plan .tot{font-size:22px;font-weight:800;margin-top:6px}
+  .plan .leg{font-size:13px;border-top:1px dashed var(--line);padding:6px 0}
+  .plan .leg b{float:right}
+  .plan .pn{font-size:12px;color:var(--warn);margin-top:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>🇹🇭 タイ旅行 2027 飛行機まとめ</h1>
+  <p>2/22〜3/1・3人・スーツケース1個（20kg以上）込みの値段</p>
+  <div class="hero">
+    <div class="small">おすすめの組み合わせ 1人あたり<span class="badge" id="chgBadge"></span></div>
+    <div class="big" id="heroPer">—</div>
+    <div class="small" id="heroTotal"></div>
+    <div class="small" id="updated"></div>
+  </div>
+</div></header>
+
+<main>
+  <section>
+    <h2>旅程</h2>
+    <div class="card route" id="route"></div>
+  </section>
+
+  <section>
+    <h2>おすすめの組み合わせ</h2>
+    <div class="card">
+      <table id="sumTable"></table>
+      <div id="alertBox"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>値段の動き（おすすめの1人分）</h2>
+    <div class="card chart" id="chart"></div>
+  </section>
+
+  <section>
+    <h2>区間ごとの候補</h2>
+    <div id="segs"></div>
+  </section>
+
+  <section id="miyakoSec">
+    <h2>宮古島へ（東京に帰る？ タイから直接？）</h2>
+    <div class="card">
+      <div class="mdiff" id="miyakoDiff"></div>
+      <table id="miyakoTable"></table>
+      <div class="alert">⚠ 案Bは宮古島に1日早く着くので、宮古島の宿が1泊ふえる。宿代しだいで差は縮む。</div>
+      <div class="plans" id="miyakoPlans"></div>
+      <div id="miyakoRef"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>気をつけること</h2>
+    <div class="card"><ul id="notes"></ul></div>
+  </section>
+
+  <section>
+    <h2>出典</h2>
+    <div class="card"><ul id="sources"></ul></div>
+    <p class="muted">値段は検索した時点のもの。毎朝自動で取り直している。予約の前に必ず予約サイトで確かめてね。</p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.TRIP_DATA, H = window.TRIP_HISTORY || [];
+const yen = n => n == null ? "未確認" : n.toLocaleString("ja-JP") + "円";
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const segById = Object.fromEntries(D.segments.map(s => [s.id, s]));
+const pickOf = s => s.flights.find(f => f.no === s.pick);
+
+// ヘッダー
+const S = D.summary || {};
+document.getElementById("heroPer").textContent = yen(S.pickPerPerson);
+document.getElementById("heroTotal").textContent = `3人で ${yen(S.pickTotal)}（東京往復＋プーケット往復）`;
+const up = new Date(D.updatedAt);
+document.getElementById("updated").textContent = "最終更新 " + (isNaN(up) ? D.updatedAt : up.toLocaleString("ja-JP", {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"}));
+const badge = document.getElementById("chgBadge");
+if (S.diff) badge.textContent = (S.diff > 0 ? "前日より +" : "前日より −") + Math.abs(S.diff).toLocaleString() + "円";
+else badge.remove();
+
+// 旅程
+const route = document.getElementById("route");
+const its = [...D.itinerary];
+if (D.miyako) its.push({date: "3/1〜3/2", label: "宮古島へ（下の比較を見てね）", kind: "miyako"});
+its.forEach((it, i) => {
+  const s = el("div", "stop " + it.kind);
+  const rail = el("div", "rail"); rail.append(el("div", "dot")); if (i < its.length - 1) rail.append(el("div", "bar"));
+  const body = el("div", "body");
+  body.append(el("div", "d", it.date), el("div", "l", (it.kind === "stay" ? "🏨 " : it.kind === "miyako" ? "🏝 " : "✈︎ ") + it.label));
+  if (it.segment) { const f = pickOf(segById[it.segment]); if (f) body.append(el("div", "f", `${f.airline} ${f.no}　${f.dep}→${f.arr}　${yen(f.price)}`)); }
+  s.append(rail, body); route.append(s);
+});
+
+// 合計表
+const tb = document.getElementById("sumTable");
+let rows = "<tr><th>区間</th><th>便</th><th class='r'>1人</th></tr>";
+D.segments.forEach(s => { const f = pickOf(s); rows += `<tr><td>${s.name}<div class="muted">${s.date.slice(5).replace("-", "/")}</div></td><td>${f.no}<div class="muted">${f.dep}→${f.arr}</div></td><td class="r">${yen(f.price)}</td></tr>`; });
+rows += `<tr class="sum"><td colspan="2">1人あたり</td><td class="r">${yen(S.pickPerPerson)}</td></tr><tr class="sum"><td colspan="2">3人合計</td><td class="r">${yen(S.pickTotal)}</td></tr>`;
+tb.innerHTML = rows;
+if (S.cheapestPerPerson != null && S.cheapestPerPerson < S.pickPerPerson)
+  document.getElementById("alertBox").append(el("p", "muted", `時間を気にせずいちばん安い便だけを選ぶと1人 ${yen(S.cheapestPerPerson)}（国内線の行きが夜着になる）。`));
+if (S.alert) document.getElementById("alertBox").append(el("div", "alert", "⚠ 前日から3,000円以上動いた。買うなら早めに確かめよう。"));
+
+// グラフ（おすすめ1人分の推移）
+(function () {
+  const pts = H.filter(h => h.pick != null);
+  const box = document.getElementById("chart");
+  if (pts.length < 2) {
+    box.append(el("p", "muted", "毎朝の更新で記録がたまると、ここに値動きが出るよ（いまは " + pts.length + " 日分）。"));
+    if (pts.length) box.append(el("p", null, `${pts[0].date}：${yen(pts[0].pick)}`));
+    return;
+  }
+  const W = 600, Hh = 180, P = 36;
+  const ys = pts.map(p => p.pick), lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(1000, (hi - lo) * .2);
+  const y0 = lo - pad, y1 = hi + pad;
+  const X = i => P + i * (W - 2 * P) / (pts.length - 1), Y = v => Hh - P - (Hh - 2 * P) * (v - y0) / (y1 - y0);
+  const d = pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(p.pick).toFixed(1)).join("");
+  let svg = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="おすすめの組み合わせ1人分の値段の推移"><path d="${d}" fill="none" stroke="#0f766e" stroke-width="3"/>`;
+  pts.forEach((p, i) => { svg += `<circle cx="${X(i)}" cy="${Y(p.pick)}" r="${p.alert ? 6 : 4}" fill="${p.alert ? "#b45309" : "#0f766e"}"/>`; });
+  const last = pts.length - 1;
+  svg += `<text x="${X(0)}" y="${Hh - 8}" font-size="12" fill="#6b7280">${pts[0].date.slice(5)}</text><text x="${X(last)}" y="${Hh - 8}" font-size="12" fill="#6b7280" text-anchor="end">${pts[last].date.slice(5)}</text>`;
+  svg += `<text x="${X(last)}" y="${Y(pts[last].pick) - 10}" font-size="13" font-weight="700" fill="#0f766e" text-anchor="end">${yen(pts[last].pick)}</text></svg>`;
+  box.innerHTML = svg;
+  box.append(el("p", "muted", "オレンジの点は前日から3,000円以上動いた日。"));
+})();
+
+// 区間カード
+const segs = document.getElementById("segs");
+D.segments.forEach(s => {
+  const c = el("div", "card seg"); c.style.marginBottom = "14px";
+  c.append(el("h3", null, s.name), el("div", "meta", `${s.date.replace(/-/g, "/")}・荷物20kg以上込みの1人分（安い順）`));
+  const sorted = [...s.flights].sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+  const render = f => {
+    const r = el("div", "fl" + (f.no === s.pick ? " pick" : ""));
+    let chg = "";
+    if (f.prev != null && f.price != null && f.prev !== f.price) chg = `<span class="chg ${f.price > f.prev ? "up" : "down"}">${f.price > f.prev ? "▲" : "▼"}${Math.abs(f.price - f.prev).toLocaleString()}</span>`;
+    const notes = [f.note, f.stale ? "今朝は値段が取れず、前回の値段のまま" : ""].filter(Boolean).join("・");
+    r.innerHTML = `<div><span class="t">${f.dep} → ${f.arr}</span>${f.no === s.pick ? '<span class="tag">おすすめ</span>' : ""}<div class="a">${f.airline} ${f.no}・${f.fromAp}→${f.toAp}・荷物 ${f.bag}</div></div>
+      <div class="p">${yen(f.price)}${chg}<small>3人 ${f.price == null ? "—" : yen(f.price * D.travelers)}</small></div>
+      ${notes ? `<div class="n">${notes}</div>` : ""}`;
+    return r;
+  };
+  sorted.slice(0, 4).forEach(f => c.append(render(f)));
+  if (sorted.length > 4) { const dt = el("details"); dt.append(el("summary", null, `ほかの ${sorted.length - 4} 便を見る`)); sorted.slice(4).forEach(f => dt.append(render(f))); c.append(dt); }
+  segs.append(c);
+});
+
+// 宮古島
+(function () {
+  const M = D.miyako;
+  if (!M) { document.getElementById("miyakoSec").remove(); return; }
+  const P = Object.fromEntries(M.plans.map(p => [p.id, p]));
+  const A = P.A, B = P.B, B2 = P.B2;
+  const diff = M.diffAB;
+  const cheaper = diff == null ? null : diff > 0 ? B : A;
+  const short = p => p.name.replace(/[（(].*$/, "").trim();
+  document.getElementById("miyakoDiff").innerHTML = diff == null
+    ? "案Aと案Bの差は、値段がそろったら出るよ"
+    : `<div class="muted">1人あたり</div><div class="big">${short(cheaper)}が ${yen(Math.abs(diff))} 安い</div><div class="muted">3人で ${yen(Math.abs(diff) * D.travelers)}・プーケット往復は両案とも同じなので除いた</div>`;
+  let t = "<tr><th>案</th><th>宮古島に着く</th><th class='r'>1人</th><th class='r'>3人</th></tr>";
+  [A, B].filter(Boolean).forEach(p => { t += `<tr class="${cheaper && p.id === cheaper.id ? "win" : ""}"><td><b>${p.name}</b><div class="muted">乗り継ぎ ${p.transfers} 回</div></td><td>${p.arrive}</td><td class="r"><b>${yen(p.total)}</b></td><td class="r">${p.total == null ? "—" : yen(p.total * D.travelers)}</td></tr>`; });
+  document.getElementById("miyakoTable").innerHTML = t;
+  const planHtml = p => `<div class="plan${cheaper && p.id === cheaper.id ? " win" : ""}"><h3>${p.name}</h3>
+    ${p.legs.map(l => `<div class="leg">${l.flight}<b>${yen(l.price)}</b><div class="muted">${l.time}・荷物 ${l.bag}</div></div>`).join("")}
+    <div class="tot">${yen(p.total)}</div>${p.note ? `<div class="pn">${p.note}</div>` : ""}</div>`;
+  document.getElementById("miyakoPlans").innerHTML = [A, B].filter(Boolean).map(planHtml).join("");
+  let ref = "";
+  if (B2) ref += `<details><summary>${B2.name}（${yen(B2.total)}）</summary>${planHtml(B2)}</details>`;
+  if (M.other && M.other.length) ref += `<details><summary>ほかに見た便</summary><ul>${M.other.map(o => `<li>${o}</li>`).join("")}</ul></details>`;
+  document.getElementById("miyakoRef").innerHTML = ref;
+})();
+
+// 注意と出典
+D.notes.forEach(n => document.getElementById("notes").append(el("li", null, n)));
+(D.lastRunNotes || []).forEach(n => document.getElementById("notes").append(el("li", null, "最新の更新：" + n)));
+D.sources.forEach(s => document.getElementById("sources").append(el("li", null, `${s.name}（${s.checked}）`)));
+if (D.miyako && D.miyako.source) document.getElementById("sources").append(el("li", null, `宮古島：${D.miyako.source}`));
+</script>
+</body>
+</html>
