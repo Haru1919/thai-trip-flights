@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帰りの飛行機くらべ（台湾1泊・宮古島）</title>
+<style>
+  :root{--bg:#f6f8fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#2563eb;--warn:#b45309;--up:#dc2626;--down:#059669;--miyako:#0891b2;--tw:#7c3aed}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,#7c3aed,#0891b2);color:#fff;padding:28px 20px 24px}
+  header .in,main{max-width:860px;margin:0 auto}
+  header a{color:#fff;font-size:13px;opacity:.9}
+  h1{font-size:24px;margin:6px 0 4px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  main{padding:20px 14px 48px}
+  section{margin-bottom:28px}
+  h2{font-size:18px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--tw)}
+  .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .win{border-radius:14px;padding:14px;background:#fff;border:2px solid var(--line)}
+  .win .k{font-size:12px;font-weight:700;color:var(--sub)}
+  .win .n{font-weight:800;font-size:16px;margin:2px 0}
+  .win .p{font-size:26px;font-weight:800}
+  .win .w{font-size:13px;color:var(--sub)}
+  .win.cheap{border-color:var(--acc)}.win.cheap .p{color:var(--acc)}
+  .win.easy{border-color:var(--acc2)}.win.easy .p{color:var(--acc2)}
+  .win.mk{border-color:var(--miyako)}.win.mk .p{color:var(--miyako)}
+  .diffbox{margin-top:12px;background:#f5f3ff;border-radius:12px;padding:12px;font-size:14px}
+  .diffbox b{color:var(--tw)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--sub);font-weight:700;white-space:nowrap}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tr.hl td{background:#ecfeff}
+  .muted{font-size:12px;color:var(--sub)}
+  .ok{color:var(--down);font-weight:700}.ng{color:var(--up);font-weight:700}.mid{color:var(--warn);font-weight:700}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .opt h3{margin:0 0 2px;font-size:16px}
+  .opt .sum{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 10px}
+  .opt .sum .p{font-size:24px;font-weight:800}
+  .tl{border-left:3px solid var(--line);margin-left:6px;padding-left:14px}
+  .tl .s{position:relative;padding-bottom:10px;font-size:14px}
+  .tl .s:before{content:"";position:absolute;left:-21px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--sub)}
+  .tl .s.flight:before{background:var(--acc2)}.tl .s.stay:before{background:var(--tw)}.tl .s.arrive:before{background:var(--acc)}
+  .tl .t{font-size:12px;color:var(--sub)}
+  .legs{margin-top:6px}
+  .leg{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-top:1px dashed var(--line);padding:6px 0}
+  .leg b{white-space:nowrap}
+  .est{font-size:11px;color:var(--warn);margin-left:4px}
+  .pn{font-size:13px;margin-top:6px}.pn .g{color:var(--down)}.pn .b{color:var(--up)}
+  .chg{font-size:11px;margin-left:4px}.chg.up{color:var(--up)}.chg.down{color:var(--down)}
+  details summary{cursor:pointer;font-size:14px;color:var(--acc2);margin:6px 0;font-weight:700}
+  ul{padding-left:20px;margin:0}
+  li{margin-bottom:6px;font-size:14px}
+  .back{display:inline-block;margin-top:8px;background:#fff;color:var(--tw);font-weight:700;border-radius:999px;padding:8px 16px;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="index.html">← 旅全体のまとめに戻る</a>
+  <h1>🛬 帰りの飛行機くらべ</h1>
+  <p>バンコクから東京・宮古島へ。台湾で1泊する案も込み。1人分・スーツケース1個（20kg以上）込み</p>
+  <p class="muted" style="color:#ede9fe" id="updated"></p>
+</div></header>
+
+<main>
+  <section>
+    <h2>結論</h2>
+    <div class="wins" id="wins"></div>
+    <div class="diffbox" id="diffbox"></div>
+  </section>
+
+  <section>
+    <h2>合計の比べ（1人分）</h2>
+    <div class="card scroll"><table id="totTable"></table></div>
+    <p class="muted">「行き込み」は行きの ZIPAIR ZG55（2/22 成田→スワンナプーム）を足した飛行機代。プーケット往復の国内線は全案同じなので除いた。宿と空港MRTは目安。</p>
+  </section>
+
+  <section>
+    <h2>案ごとの流れ</h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section>
+    <h2>便の詳しい表</h2>
+    <div id="tables"></div>
+  </section>
+
+  <section>
+    <h2>台北の宿（1泊・3人1室）</h2>
+    <div class="card scroll"><table id="hotels"></table><p class="muted" id="hotelNote"></p></div>
+  </section>
+
+  <section>
+    <h2>気をつけること</h2>
+    <div class="card"><ul id="cautions"></ul></div>
+  </section>
+
+  <section>
+    <h2>出典</h2>
+    <div class="card"><ul id="sources"></ul></div>
+    <p class="muted">値段は検索した時点のもの。毎朝6:30に自動で取り直している。予約の前に必ず予約サイトで確かめてね。</p>
+    <a class="back" href="index.html" style="border:2px solid var(--tw)">← 旅全体のまとめに戻る</a>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.TRIP_DATA, R = D.returns;
+const yen = n => n == null ? "未確認" : n.toLocaleString("ja-JP") + "円";
+const $ = id => document.getElementById(id);
+const opts = R.options, byId = Object.fromEntries(opts.map(o => [o.id, o]));
+const plus = o => o.missing && o.missing.length ? "＋α" : "";
+const chg = x => x.prev != null && x.price != null && x.prev !== x.price
+  ? `<span class="chg ${x.price > x.prev ? "up" : "down"}">${x.price > x.prev ? "▲" : "▼"}${Math.abs(x.price - x.prev).toLocaleString()}</span>` : "";
+const mk = s => s.startsWith("○") ? `<span class="ok">${s}</span>` : s.startsWith("×") ? `<span class="ng">${s}</span>` : `<span class="mid">${s}</span>`;
+
+const up = new Date(D.updatedAt);
+$("updated").textContent = "値段の最終更新 " + (isNaN(up) ? D.updatedAt : up.toLocaleString("ja-JP", {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"}));
+
+// 結論
+const min = arr => arr.reduce((a, b) => (b.total < a.total ? b : a));
+const tokyo = opts.filter(o => o.dest === "東京" && o.bagsOk);
+const miyako32 = opts.filter(o => o.dest === "宮古島" && o.bagsOk && o.arrive.startsWith("3/2"));
+const cheapT = min(tokyo), cheapM = min(miyako32), easyM = byId.R4;
+const card = (cls, k, o, why) => `<div class="win ${cls}"><div class="k">${k}</div><div class="n">${o.name}</div><div class="p">${yen(o.total)}${plus(o)}</div><div class="w">${o.arrive}・${why}</div></div>`;
+$("wins").innerHTML =
+  card("cheap", "いちばん安い・いちばん楽（東京まで）", cheapT, cheapT.good) +
+  card("mk", "宮古島に3/2に着く中でいちばん安い", cheapM, cheapM.good) +
+  card("easy", "宮古島向けのおすすめ（楽さ重視）", easyM, easyM.good);
+const tw = byId.R2, d1 = tw.total - byId.R1.total, d2 = byId.R2b.total - byId.R1.total, d3 = easyM.total - cheapM.total;
+$("diffbox").innerHTML = `台湾で1泊して東京へ帰ると、直行より 1人 <b>${yen(d1)}</b> 高い（2/28夕方発の案なら <b>${yen(d2)}</b> 高い）。<br>
+  宮古島へは、台湾経由（③）が東京経由（④案A）より 1人 <b>${yen(d3)}</b> 安いが、3/2は4時起きで那覇の乗り継ぎを自分でする。`;
+
+// 合計表
+let t = "<tr><th>案</th><th>着く</th><th>3/2に宮古島</th><th class='r'>帰り</th><th class='r'>行き込み</th><th class='r'>3人（帰り）</th></tr>";
+opts.forEach(o => {
+  const hl = o === cheapT || o === cheapM;
+  t += `<tr class="${hl ? "hl" : ""}"><td><b>${o.name}</b><div class="muted">${o.stays}・乗り継ぎ${o.transfers}回${o.bagsOk ? "" : "・荷物代なし"}</div></td>
+    <td>${o.arrive}</td><td>${mk(o.miyako32)}</td>
+    <td class="r"><b>${yen(o.total)}${plus(o)}</b></td><td class="r">${yen(o.totalWithOut)}${plus(o)}</td><td class="r">${yen(o.total * D.travelers)}${plus(o)}</td></tr>`;
+});
+$("totTable").innerHTML = t;
+
+// 案ごと
+$("opts").innerHTML = opts.map(o => `<div class="card opt">
+  <h3>${o.name}</h3><div class="muted">${o.dest}行き・${o.arrive}・3/2に宮古島 ${mk(o.miyako32)}</div>
+  <div class="sum"><span class="muted">帰り 1人</span><span class="p">${yen(o.total)}${plus(o)}</span></div>
+  <div class="tl">${o.timeline.map(s => `<div class="s ${s[2]}"><div class="t">${s[0]}</div>${s[1]}</div>`).join("")}</div>
+  <details><summary>内訳を見る</summary><div class="legs">${o.legs.map(l => `<div class="leg"><span>${l.label}${l.bag ? `<span class="muted">・荷物 ${l.bag}</span>` : ""}${l.estimate ? '<span class="est">目安</span>' : ""}${l.stale ? '<span class="est">今朝は取れず前回の値段</span>' : ""}</span><b>${yen(l.price)}${chg(l)}</b></div>`).join("")}</div></details>
+  <div class="pn"><span class="g">◎ ${o.good}</span><br><span class="b">△ ${o.bad}</span>${o.variant ? `<br><span class="muted">${o.variant}</span>` : ""}</div>
+</div>`).join("");
+
+// 便の表
+$("tables").innerHTML = R.tables.map((tb, i) => {
+  const rows = tb.rows.map(r => `<tr class="${r.key ? "hl" : ""}"><td><b>${r.no}</b><div class="muted">${r.airline}</div></td><td>${r.dep}<br>→ ${r.arr}${r.conn ? `<div class="muted">乗り継ぎ ${r.conn}</div>` : ""}</td><td>${r.bag}</td><td class="r"><b>${yen(r.price)}</b>${chg(r)}</td></tr>${r.note ? `<tr><td colspan="4" class="muted" style="border-top:none;padding-top:0">${r.note}</td></tr>` : ""}`).join("");
+  const body = `<div class="scroll"><table><tr><th>便</th><th>時刻</th><th>荷物</th><th class="r">1人</th></tr>${rows}</table></div>`;
+  return `<div class="card" style="margin-bottom:12px"><details ${i < 5 ? "open" : ""}><summary>${tb.title}</summary>${body}</details></div>`;
+}).join("") + `<p class="muted">色のついた行は案に使っている便（毎朝取り直す）。ほかは ${R.source}。「一覧の値段」は荷物の中身を確かめていない。</p>`;
+
+// 宿
+$("hotels").innerHTML = "<tr><th>泊まる夜</th><th>宿</th><th class='r'>1室</th><th class='r'>1人</th></tr>" +
+  R.hotels.map(h => `<tr><td>${h.night}</td><td>${h.name}<div class="muted">${h.note}</div></td><td class="r">${yen(h.price)}</td><td class="r">${yen(Math.round(h.price / 3))}</td></tr>`).join("");
+$("hotelNote").textContent = R.hotelNote;
+
+R.cautions.forEach(c => $("cautions").insertAdjacentHTML("beforeend", `<li>${c}</li>`));
+$("sources").innerHTML = `<li>帰りの便・宿：${R.source}</li>` + D.sources.map(s => `<li>${s.name}（${s.checked}）</li>`).join("");
+</script>
+</body>
+</html>
