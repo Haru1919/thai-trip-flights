@@ -33,24 +33,36 @@
       "B2": 76880
     },
     "returns": {
-      "R1": 44180,
-      "R2": 56269,
-      "R2b": 72690,
-      "R3a": 57829,
-      "R3b": 62459,
-      "R4": 62870,
-      "R5": 56940,
-      "R6": 36030
+      "NAHA": 47953,
+      "TOKYO": 62870,
+      "KANSAI": 73990
     },
-    "pick": 102370,
-    "cheapest": 100600,
+    "stays": {
+      "stay/naha/mango": 10152,
+      "stay/naha/urbansea2": 10887,
+      "stay/naha/sobe": 10981,
+      "stay/naha/yamaichi": 12000,
+      "stay/naha/golfgolf": 12069,
+      "stay/naha/yamanouchi": 12285,
+      "stay/naha/rakuchin": 13200,
+      "stay/miyako/horino": 7350,
+      "stay/miyako/kinjo737": 8470,
+      "stay/miyako/ecot_shimozato2": 10114,
+      "stay/miyako/ecot_sunayama": 10238,
+      "stay/miyako/intuparitu": 10500,
+      "stay/miyako/california": 10758,
+      "stay/miyako/pinehills": 12831,
+      "stay/miyako/lands": 12960
+    },
+    "pick": 101830,
+    "cheapest": 100330,
     "segments": {
       "intl_out": 40850,
-      "dom_out": 8670,
-      "dom_in": 8670,
+      "dom_out": 8400,
+      "dom_in": 8400,
       "intl_in": 44180
     },
-    "diff": 540,
+    "diff": 0,
     "alert": false
   }
 ]

@@ -6,6 +6,8 @@
 - `index.html` … LP 本体。`data.js` だけを読む
 - `data.json` … 元データ（区間・候補の便・おすすめ・注意・出典）
 - `miyako.json` … 宮古島へ行く案 A／B／B' の比較
+- `returns.json` … 帰りの比べ（那覇泊・東京泊・関西泊 → 3/2 宮古島）。`return.html` が使う
+- `stays.json` … 那覇・宮古島の宿（Booking.com、3人1部屋）。`stay.html` が使う
 - `data.js` … `build.py` が data.json・miyako.json・history.json から作る（手で直さない）
 - `history.json` … 1日1件の値段の記録（グラフに使う）
 - `update/prompt.md` … 毎朝 Claude が Chrome で Trip.com を見るときの指示
